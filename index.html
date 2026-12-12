@@ -32,6 +32,7 @@ a{color:var(--em)}
 .hero p{font-size:clamp(18px,2vw,22px);max-width:640px;margin:22px 0 0;color:#b9c8c1}
 .by{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:34px;font-size:16px;color:#d8e3de}
 .by b{color:#fff}.by a{color:#7fd8b2;font-weight:600}
+.disc{margin-top:22px;max-width:640px;border:1px solid #2f5244;background:#0f2a20cc;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.45;color:#cfe3da}.disc b{color:#7fd8b2}
 .cue{position:absolute;right:clamp(18px,4vw,40px);bottom:9vh;font-size:14px;color:#8fa59b;writing-mode:vertical-rl;letter-spacing:.2em;text-transform:uppercase}
 .cue::after{content:"";display:inline-block;width:1px;height:60px;background:#8fa59b;margin-top:12px;animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -43,6 +44,7 @@ a{color:var(--em)}
   <div class="k">AI + inventory · a working experiment</div>
   <h1>I used AI to analyze <span class="n" id="cnt">190,843</span> supply chain records.</h1>
   <p>What it found, where it needed an inventory analyst to get it right, and what that means for how AI can make our jobs better.</p>
+  <div class="disc"><b>No work data here.</b> The findings use public Kaggle datasets. The Monday read uses made-up sample programs and numbers. Nothing comes from my employer.</div>
   <div class="by"><span><b>Aaron Caldo</b> · Inventory Analyst, Women's Apparel</span><a href="#story">Start ↓</a><a href="#sample">See a sample Monday</a></div>
  </div>
  <div class="cue">Scroll</div>
@@ -172,7 +174,7 @@ a{color:var(--em)}
 <section class="sec tool" id="tool"><div class="wrap">
  <div class="k rv">Putting it to work</div>
  <h2 class="rv">AI does the pulling. <i>I make the calls.</i></h2>
- <p class="lede rv">My Monday goes to pulling sales, inventory and WIP for every program across several classes before I can answer the business. This concept has an agent draft that read, program by program.</p>
+ <p class="lede rv">My Monday goes to pulling sales, inventory and WIP for every program across several classes before I can answer the business. This concept has an agent draft that read, program by program. Shown here with made-up sample data.</p>
  <div class="persp"><img id="shot" src="tool.jpg" alt="Concept tool with a written weekly read, KPIs and a chart of programs by sales versus plan and weeks of supply"></div>
  <div class="split"><div class="a rv"><b>The agent</b><p>Pulls sales vs plan, sell-through, downstream %, weeks of supply, WIP and climate-zone spread for every program, and drafts the read.</p></div><div class="m rv"><b>The analyst</b><p>Owns the allocation review, markdown calls, and the planning and vendor conversations.</p></div></div>
  <div class="src">A concept with sample data, not connected to any company's systems.</div>
@@ -203,6 +205,7 @@ a{color:var(--em)}
 <section class="out" id="sample"><div class="wrap">
  <div class="k rv">What it actually produces</div>
  <h2 class="rv">Here's a sample Monday, <i>drafted from the data.</i></h2>
+ <div class="rv" style="display:inline-block;margin-top:18px;background:#fff1cc;color:#5a4300;font-weight:700;font-size:15px;padding:8px 14px;border-radius:10px">Every program, number and date below is made-up sample data, not work data.</div>
  <p class="lede rv" style="font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:720px;margin:18px 0 0">17 programs across sweaters, wovens and jackets, sample data. First the read for the business, then one read per program, then the questions the business asks next.</p>
  <div class="bu rv"><div class="w">The business read · week ending Sat, Dec 5</div>
   <h3>Wovens are running +5% to plan. Jackets are −3%, and 4 programs that are selling have inventory stuck upstream.</h3>
