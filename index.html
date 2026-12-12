@@ -43,7 +43,7 @@ a{color:var(--em)}
   <div class="k">AI + inventory · a working experiment</div>
   <h1>I used AI to analyze <span class="n" id="cnt">190,843</span> supply chain records.</h1>
   <p>What it found, where it needed an inventory analyst to get it right, and what that means for how AI can make our jobs better.</p>
-  <div class="by"><span><b>Aaron Caldo</b> · Inventory Analyst, Women's Apparel</span><a href="#story">Start ↓</a></div>
+  <div class="by"><span><b>Aaron Caldo</b> · Inventory Analyst, Women's Apparel</span><a href="#story">Start ↓</a><a href="#sample">See a sample Monday</a></div>
  </div>
  <div class="cue">Scroll</div>
 </header>
@@ -179,6 +179,47 @@ a{color:var(--em)}
 </div></section>
 
 <style>
+.out{padding:clamp(70px,10vw,120px) 0;background:#fff;border-top:1px solid var(--line)}
+.out h2{font-size:clamp(34px,5vw,64px);max-width:900px;margin-top:14px}.out h2 i{font-style:normal;color:var(--em)}
+.bu{background:var(--dark);color:#eef4f1;border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:36px}
+.bu .w{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7fd8b2;font-weight:700}
+.bu h3{font-size:clamp(24px,3vw,38px);margin-top:12px;line-height:1.15;max-width:900px}
+.bu p{color:#b9c8c1;font-size:clamp(16px,1.6vw,19px);max-width:880px;margin:14px 0 0}
+.ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.ops span{border:1px solid #2c3b35;border-radius:99px;padding:6px 14px;font-size:14px;color:#d8e3de}.ops b{color:#fff}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.pc{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg)}
+.pc .h{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pc .h b{font-size:21px}
+.pl{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}.pl.g{background:var(--emt);color:#063d2a}.pl.r{background:var(--pk);color:#4a0f22}.pl.y{background:#fff1cc;color:#5a4300}
+.pc .st{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0;font-size:13px;color:var(--mute);line-height:1.3}.pc .st b{display:block;font-size:22px;color:var(--ink)}
+.pc p{margin:0;font-size:16px;line-height:1.5}
+.qbox{margin-top:18px;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);background:var(--bg)}
+.qbox h3{font-size:22px}.qbox .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.qbox button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.qbox button[aria-pressed=true]{background:var(--em);color:#fff;border-color:var(--em)}
+#qans{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:180px;font-size:16px;line-height:1.55}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:99px;font-size:17px;transition:transform .2s}.cta:hover{transform:translateY(-2px)}
+@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="out" id="sample"><div class="wrap">
+ <div class="k rv">What it actually produces</div>
+ <h2 class="rv">Here's a sample Monday, <i>drafted from the data.</i></h2>
+ <p class="lede rv" style="font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:720px;margin:18px 0 0">17 programs across sweaters, wovens and jackets, sample data. First the read for the business, then one read per program, then the questions the business asks next.</p>
+ <div class="bu rv"><div class="w">The business read · week ending Sat, Dec 5</div>
+  <h3>Wovens are running +5% to plan. Jackets are −3%, and 4 programs that are selling have inventory stuck upstream.</h3>
+  <p>Sales were $2.55M last week, +1% to plan and +4% to LY. Wovens ran +5% to plan, led by Plaid Shacket and Satin Blouse; Jackets ran −3%, with Wool-Blend Coat and Puffer Jacket the biggest drags. Most WIP timing looks fine; Bangladesh wovens and China and Vietnam receipts around Lunar New Year are the ones to watch.</p>
+  <div class="ops"><span><b>2</b> selling ahead, thin</span><span><b>2</b> reserve stuck in DC</span><span><b>2</b> in the wrong climate zones</span><span><b>3</b> heavy, review for markdown</span><span><b>1</b> slow but lean</span></div></div>
+ <div class="pg">
+  <div class="pc rv"><div class="h"><b>Holiday Cardigan</b><span class="pl g">Selling ahead, thin</span></div><div class="st"><span><b>+13%</b>vs plan</span><span><b>61%</b>sell-through vs 42% plan</span><span><b>1.6 wks</b>supply, Cold stores</span></div><p>Only 60% of units are in stores. Getting DC reserve into Cold and Cool stores is the first thing to check in the allocation review. February WIP could land about 10 days late around Lunar New Year.</p></div>
+  <div class="pc rv"><div class="h"><b>Cropped Cardigan</b><span class="pl y">Reserve in DC</span></div><div class="st"><span><b>+4%</b>vs plan</span><span><b>52%</b>of units in DC</span><span><b>3.0 vs 6.2</b>store vs network weeks</span></div><p>Moving reserve downstream is the opportunity before January WIP adds 9,822 units, which could land about 7 days late with the Bangladesh wage protests.</p></div>
+  <div class="pc rv"><div class="h"><b>Sweater Vest</b><span class="pl y">Zone imbalance</span></div><div class="st"><span><b>46%</b>of inventory in Warm/Hot</span><span><b>23%</b>of sales there</span><span><b>3.0 vs 14.4</b>Cold vs Hot weeks</span></div><p>Steering new allocations toward Cold and Cool stores would fix the spread without new receipts.</p></div>
+  <div class="pc rv"><div class="h"><b>Wool-Blend Coat</b><span class="pl r">Heavy, slowing</span></div><div class="st"><span><b>−14%</b>vs plan</span><span><b>12.1 wks</b>supply</span><span><b>14,609</b>units arriving Jan–Feb</span></div><p>A candidate for markdown review, and for holding January WIP in DC reserve rather than pushing it out.</p></div>
+ </div>
+ <div class="qbox rv"><h3>Then the business asks questions</h3><div class="chips" id="qchips"></div><div id="qans" aria-live="polite"></div></div>
+ <a class="cta rv" href="monday/">Open the full interactive demo →</a>
+ <div class="src">Sample data for a concept, not connected to any company's systems. WIP timing flags use real late-2026 news.</div>
+</div></section>
+
+<style>
 .end{background:var(--dark);color:#eef4f1;text-align:center}
 .end h2{font-size:clamp(42px,7vw,96px);font-weight:900;letter-spacing:-.04em;margin:0 auto;max-width:1000px}
 .end h2 i{font-style:normal;color:#4fd6a0}
@@ -272,6 +313,13 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  document.getElementById('imp').innerHTML=I.map(([n,v,c])=>`<div class="${c||''}"><span>${n}</span><i data-w="${Math.max(2,v/.183*100)}"></i></div>`).join('');
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');e.target.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');o.unobserve(e.target)}}),{threshold:.3});
  o.observe(document.getElementById('yrs'));o.observe(document.getElementById('mdl'))}
+
+/* sample Q&A */
+{const ANS={"Why are jackets behind plan?": "Jackets ran -3% to plan last week. Two programs drive most of it:\n- Wool-Blend Coat, -14% to plan with 12.1 weeks of supply and 25% sold through against 44% planned. 14,609 more units arrive Jan\u2013Feb, so it's the first markdown review, and January WIP should sit in DC reserve.\n- Puffer Jacket, -5%. This is a spread problem, not a demand problem: 41% of store inventory sits in Warm and Hot stores that drive 21% of sales. Cold stores are at 3.1 weeks of supply against 11.8 in Hot.\nRain Shell is -12% but lean at 3.4 weeks, so price or presentation is the question, not inventory. Faux Leather Moto (+8%) is offsetting part of the miss.", "Which programs have the most reserve stuck in DCs?": "Two programs are selling but most of their units are upstream:\n- Cropped Cardigan: 52% of units in DC reserve. Stores carry 3.0 weeks of supply against 6.2 for the network. +4% to plan.\n- Flannel Shirt: 45% in DC reserve, 3.3 weeks in stores against 6.1 overall. +3% to plan.\nBoth get January WIP from Bangladesh (9,822 and 12,959 units) that could land about 7 days late, which is more reason to move what's already in the DC now.\nHoliday Cardigan and Plaid Shacket also have about 40% upstream while selling well ahead of plan; Cold and Cool stores come first there.", "Draft my Monday read for the BU": "Week ending Sat, Dec 5\nSales were $2.55M, +1% to plan and +4% to LY.\n- Wovens +5% to plan, led by Plaid Shacket and Satin Blouse.\n- Jackets -3%, with Wool-Blend Coat and Puffer Jacket the biggest drags.\nOpportunities:\n- Selling ahead, thin: Holiday Cardigan and Plaid Shacket. Cold and Cool stores are under 2 weeks of supply.\n- Reserve in DC: Cropped Cardigan and Flannel Shirt.\n- Spread: Sweater Vest and Puffer Jacket are heavy in Warm and Hot stores.\n- Markdown review: Fair Isle Pullover, Utility Overshirt and Wool-Blend Coat.\nWIP: January Bangladesh wovens and February China and Vietnam receipts around Lunar New Year could land 7 to 10 days late.", "Where is spread worst, and what would fix it?": "Two programs stand out:\n- Sweater Vest: 46% of store inventory sits in Warm and Hot zones, which drive 23% of sales. Cold stores have 3.0 weeks of supply against 14.4 in Hot.\n- Puffer Jacket: 41% of inventory in Warm and Hot against 21% of sales. Cold at 3.1 weeks, Hot at 11.8.\nNeither needs new receipts. Steering the next allocations toward Cold and Cool stores, and keeping reserve out of Warm and Hot, would close most of the gap within a few weeks."};const ch=document.getElementById('qchips'),out=document.getElementById('qans');let tm;
+ ch.innerHTML=Object.keys(ANS).map(q=>`<button type="button" aria-pressed="false">${q}</button>`).join('');
+ function show(b){const s=ANS[b.textContent];ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));clearInterval(tm);if(RM){out.textContent=s;return}let i=0;out.textContent='';tm=setInterval(()=>{i+=5;out.textContent=s.slice(0,i);if(i>=s.length)clearInterval(tm)},16)}
+ ch.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b)));
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){show(ch.querySelector('button'));o.disconnect()}},{threshold:.4}).observe(out)}
 
 /* tilt */
 {const img=document.getElementById('shot');function t(){const r=img.getBoundingClientRect(),vh=innerHeight;const k=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));img.style.transform=RM?'none':`rotateX(${28*(1-k)}deg) scale(${.9+.1*k})`}
