@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aaron Caldo · AI and the inventory analyst</title>
-<meta name="claude:search" content="A scroll-driven case study by an apparel inventory analyst on using AI to enhance supply chain work. Thousands of real orders animate as dots to show why 55% arrived late, how late shipments run by mode, how late rates swing by year, what a lateness model found, where the AI got the job wrong, and a concept tool for a weekly program read. A portfolio page.">
+<meta name="description" content="Two jackets each missed plan by 339 units. Explore Aaron Caldo’s AI-assisted inventory analysis and interactive Monday read using synthetic apparel data.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -25,9 +25,9 @@ a{color:var(--em)}
 <style>
 .hero{position:relative;min-height:100svh;background:var(--dark);color:#eef4f1;overflow:hidden;display:flex;align-items:flex-end}
 #hc{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;width:100%;padding-bottom:9vh;padding-top:120px}
+.hero .wrap{position:relative;width:100%;padding-bottom:9vh;padding-top:60px}
 .hero .k{color:#7fd8b2}
-.hero h1{font-size:clamp(44px,8.4vw,120px);font-weight:900;letter-spacing:-.04em;margin-top:18px;max-width:1050px}
+.hero h1{font-size:clamp(44px,7.4vw,100px);font-weight:900;letter-spacing:-.04em;margin-top:18px;max-width:1050px}
 .hero h1 .n{color:#ff9cb8}
 .hero p{font-size:clamp(18px,2vw,22px);max-width:640px;margin:22px 0 0;color:#b9c8c1}
 .by{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-top:34px;font-size:16px;color:#d8e3de}
@@ -41,14 +41,45 @@ a{color:var(--em)}
 <header class="hero">
  <canvas id="hc" aria-hidden="true"></canvas>
  <div class="wrap">
-  <div class="k">AI + inventory · a working experiment</div>
-  <h1>I used AI to analyze <span class="n" id="cnt">190,843</span> supply chain records.</h1>
-  <p>What it found, where it needed an inventory analyst to get it right, and what that means for how AI can make our jobs better.</p>
+  <div class="k">Aaron Caldo / Apparel inventory · Synthetic example</div>
+  <h1>Two jackets missed plan by <span class="n">339 units</span> each.</h1>
+  <p>I’d start with a different question for each one. Here’s how I used AI to build a Monday inventory read that helps me decide what to check first.</p>
+  <a href="monday/" style="display:inline-block;background:#97f0c9;color:#0b2923;padding:14px 22px;border-radius:9px;text-decoration:none;margin-top:24px;font-weight:bold">Try the Monday read ↗</a>
   <div class="disc"><b>No work data here.</b> The findings use public Kaggle datasets. The Monday read uses made-up sample programs and numbers. Nothing comes from my employer.</div>
-  <div class="by"><span><b>Aaron Caldo</b> · Inventory Analyst, Women's Apparel</span><a href="#story">Start ↓</a><a href="#sample">See a sample Monday</a></div>
+  <div class="by"><span><b>Aaron Caldo</b> · Inventory Analyst, Women's Apparel</span><a href="#sample">The decision ↓</a><a href="#research">Public data ↓</a></div>
  </div>
  <div class="cue">Scroll</div>
-</header>
+</header><style>.chapter{padding-block:clamp(42px,7vw,92px)}.chapter h2{font-size:clamp(34px,5vw,68px);margin:18px 0}.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-block:32px}.duo article{padding:25px;background:#d8f3e4;border-radius:18px}.duo svg{width:140px}.duo h3{font-size:32px}.chapter p{max-width:750px}.chapter a{font-weight:bold}.chapter button{border:0;font:bold 16px Arial;background:#0b2923;color:white;cursor:pointer;padding:16px;border-radius:9px}@media(max-width:690px){.duo{grid-template-columns:1fr}}</style>
+<section id="sample" class="wrap chapter"><div class="k">01 / The Monday read · Synthetic apparel data</div><h2>Which one would you put on markdown review?</h2><p>Jackets sold 19,971 units against a plan of 20,487. Two programs each came up 339 units short. Here’s what I’d bring to the meeting.</p>
+<div class="duo"><article><svg viewBox="0 0 130 130" aria-hidden="true"><g stroke="#102e26" stroke-width="1.9" stroke-linejoin="round" fill="none"><path d="M48 29 30 36 8 90 28 98 37 73 36 106 Q65 111 94 106 L93 73 102 98 122 90 100 36 82 29 80 16 H50 Z" fill="#66d4a2"/><path d="M50 29 Q65 34 80 29 M64 18V108 M67 18V108 M31 37 Q41 46 37 73 M99 37 Q89 46 93 73 M13 82 31 89 M117 82 99 89 M42 87 51 74 M88 87 79 74"/><path d="M37 46 q14 4 28 0 q14 4 28 0 M28 43l14 6 M102 43l-14 6"/><path d="M37 59 q14 4 28 0 q14 4 28 0 M24 56l14 6 M106 56l-14 6"/><path d="M37 72 q14 4 28 0 q14 4 28 0 M20 69l14 6 M110 69l-14 6"/><path d="M37 85 q14 4 28 0 q14 4 28 0 M16 82l14 6 M114 82l-14 6"/><path d="M37 98 Q65 103 93 98"/></g></svg><h3>Puffer Jacket</h3><p>6,151 sold / 6,490 planned</p><b>3.1 weeks of supply in Cold stores<br>11.8 weeks in Hot stores</b></article><article style="background:#ffe0e8"><svg viewBox="0 0 130 130" aria-hidden="true"><g stroke="#102e26" stroke-width="1.9" stroke-linejoin="round" fill="none"><path d="M48 25 30 32 10 93 27 99 39 60 36 114 94 114 91 60 103 99 120 93 100 32 82 25 76 16 54 16Z" fill="#ff99b5"/><path d="M50 24 43 41 54 42 47 48 69 74 84 48 76 42 87 41 80 24 M54 17 70 74 70 114 M76 17 64 53 M41 83 54 77 M76 77 89 83"/><circle cx="59" cy="66" r="1.6" fill="#122e26"/><circle cx="59" cy="79" r="1.6" fill="#122e26"/><circle cx="59" cy="92" r="1.6" fill="#122e26"/><circle cx="75" cy="66" r="1.6" fill="#122e26"/><circle cx="75" cy="79" r="1.6" fill="#122e26"/><circle cx="75" cy="92" r="1.6" fill="#122e26"/></g></svg><h3>Wool-Blend Coat</h3><p>2,048 sold / 2,387 planned</p><b>12.1 weeks of supply overall<br>14,609 units due in Jan–Feb</b></article></div>
+<div id="vote" style="display:flex;gap:8px;flex-wrap:wrap"><button>Puffer Jacket</button><button>Wool-Blend Coat</button><button>I need more context</button></div>
+<div hidden id="take" aria-live="polite"><h3 style="margin-top:25px"></h3><p>I’d bring the coat to planning. Sell-through is 25.1% against 44.3% planned. Before discussing a price change, I’d verify the selling window and which receipts are still flexible.</p><p>For the puffer, Warm and Hot stores hold 41% of store inventory and account for 21% of sales. I’d check sizes and replenishment by zone. A national markdown could discount units where supply is already thin.</p></div>
+<p><a href="monday/#lab">Test a two-week receipt delay across 17 programs ↗</a></p>
+<script>document.querySelectorAll('#vote button').forEach((b,i)=>b.onclick=()=>{const box=document.getElementById('take');box.hidden=false;box.querySelector('h3').textContent=['I’d check the puffer’s availability first.','That’s the one I’d review first.','I’d want size and margin data, too.'][i];box.scrollIntoView({block:'nearest'})})</script>
+</section><style>
+.wrong{background:var(--pk)}.wrong .k{color:#7a2a44}
+.wl{display:grid;gap:18px;margin-top:10px}
+.card{background:#fff;border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;box-shadow:0 20px 50px #4a0f2214}
+.q{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.2;position:relative;color:#4a0f22;display:inline}
+.q s{text-decoration:none;background:linear-gradient(var(--neg),var(--neg)) no-repeat 0 55%/0% 4px;transition:background-size .9s cubic-bezier(.6,0,.2,1) .2s}
+.card.in .q s{background-size:100% 4px}
+.qa{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--neg);margin-bottom:10px}
+.fx{opacity:0;transform:translateX(24px);transition:all .8s .9s}.card.in .fx{opacity:1;transform:none}
+.fx b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--em);margin-bottom:8px}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr);gap:16px}.fx{transform:translateY(16px)}}
+</style>
+<section class="sec wrong" id="wrong"><div class="wrap">
+ <div class="k rv">Where the AI needed me</div>
+ <h2 class="rv">Fast at the data. <em>Wrong about the job.</em></h2>
+ <p class="lede rv" style="color:#6b3448">When I asked it to design an inventory analyst's Monday, the first drafts sounded smart and would have failed on day one.</p>
+ <div class="wl">
+  <div class="card rv"><div><div class="qa">The AI said</div><span class="q"><s>“Air-freight 30% of the order to avoid the stockout.”</s></span></div><div class="fx"><b>What actually happens</b>In apparel, chase units are months out. The real play is seeing the risk early and managing the units you already have.</div></div>
+  <div class="card rv"><div><div class="qa">The AI said</div><span class="q"><s>“The agent sends this week's pushes to stores.”</s></span></div><div class="fx"><b>What actually happens</b>Allocation decisions run through an allocation system and an analyst. AI should pull the factors together, not make the call.</div></div>
+  <div class="card rv"><div><div class="qa">The AI said</div><span class="q"><s>“Shelves filled before the doors open.”</s></span></div><div class="fx"><b>What actually happens</b>DC reserve goes to stores as replenishment, and store teams put it out. A small detail, and a big credibility gap with the business.</div></div>
+ </div>
+</div></section>
+
+<section class="wrap chapter" id="research"><div class="k">02 / Public data · Separate analysis</div><h2>What does “late” actually measure?</h2><p>I used AI and Python to explore <b>190,843 public records</b> across two supply chain datasets. The exercise changed how I’d build an exception report. Before acting on a red flag, check the definition behind it.</p><p>DataCo covers 180,519 records. Multiple lines can belong to an order. The separate USAID dataset covers 10,324 shipment records. Neither supplies the fictional apparel demo.</p></section>
 
 <style>
 .story{position:relative}
@@ -67,14 +98,14 @@ a{color:var(--em)}
  .step{width:100%;padding-inline:14px;align-items:flex-end;padding-bottom:4svh}.step>div{background:#fffffff5;padding:16px 18px}.step h3{font-size:20px}.step p{font-size:15px;line-height:1.5;margin-top:6px}.step:first-child{padding-top:0}}
 </style>
 <section class="story" id="story">
- <div class="stick"><div class="big" id="big">0%<small id="bigl">of orders late</small></div><canvas id="sc" aria-label="Animated dot chart of 6,000 real orders"></canvas></div>
+ <div class="stick"><div class="big" id="big">0%<small id="bigl">of records flagged late</small></div><canvas id="sc" aria-label="Animated dot chart of 6,000 records"></canvas></div>
  <div class="steps">
-  <div class="step" data-s="0"><div><div class="k">Finding 1</div><h3 style="margin-top:8px">Every dot here is a real order.</h3><p>A random 6,000 from 180,519 orders in a public supply chain dataset. Each one stands in for about 30.</p></div></div>
-  <div class="step" data-s="1"><div><h3><em>55% arrived late.</em></h3><p>More than half. That's the kind of number that sends teams hunting for a bad carrier, region or product.</p></div></div>
-  <div class="step" data-s="2"><div><h3>Split by market, <em>every one lands at 55%.</em></h3><p>US and Canada, Europe, Asia-Pacific, Africa, Latin America: all within one point. Location isn't the cause. Category wasn't either.</p></div></div>
-  <div class="step" data-s="3"><div><h3>Split by shipping mode, <i>the story appears.</i></h3><p>First Class: 95% late. Standard: 38%. Same products, same warehouses, very different results.</p></div></div>
-  <div class="step" data-s="4"><div><div class="k">Finding 2</div><h3 style="margin-top:8px">The shipping wasn't the problem. <em>The promise was.</em></h3><p>First Class promised 1 day and took 2, every time. Standard promised 4 and took 4. The trucks weren't slow; the promise was short.</p></div></div>
-  <div class="step" data-s="5"><div><h3>Give every promise one more day. <i>Late falls to 24%.</i></h3><p>Green dots are orders that stop counting as late. Nothing changed in the warehouse; only the commitment did.</p></div></div>
+  <div class="step" data-s="0"><div><div class="k">Finding 1</div><h3 style="margin-top:8px">Each dot is a DataCo record.</h3><p>A random 6,000 from 180,519 records in a public supply chain dataset. Each one stands in for about 30.</p></div></div>
+  <div class="step" data-s="1"><div><h3><em>55% carried a late flag.</em></h3><p>More than half. That's the kind of number that sends teams hunting for a bad carrier, region or product.</p></div></div>
+  <div class="step" data-s="2"><div><h3>Split by market, <em>all five are near 55%.</em></h3><p>US and Canada, Europe, Asia-Pacific, Africa, Latin America: all within one point. Similar averages can hide differences within a market.</p></div></div>
+  <div class="step" data-s="3"><div><h3>Split by shipping mode, <i>the story appears.</i></h3><p>First Class: 95% late. Standard: 38%. Service levels also have different scheduled times.</p></div></div>
+  <div class="step" data-s="4"><div><div class="k">Finding 2</div><h3 style="margin-top:8px"><em>What counts as late?</em></h3><p>First Class averaged 2 days against 1 scheduled. Standard averaged 4 against 4. That alone can’t separate operational delays from tight promises.</p></div></div>
+  <div class="step" data-s="5"><div><h3><i>24% exceeded schedule by more than a day.</i></h3><p>This uses actual minus scheduled days. The earlier 55% uses a supplied flag. Different definitions can’t establish an improvement in delivery.</p></div></div>
  </div>
 </section>
 
@@ -92,7 +123,7 @@ a{color:var(--em)}
 </style>
 <section class="sec" id="late"><div class="wrap">
  <div class="k rv">Finding 3 · How late is late</div>
- <h2 class="rv">Late is rarely a little late. <em>Ocean ran 40 days late.</em></h2>
+ <h2 class="rv"><em>Late ocean shipments</em> averaged 40 days past due.</h2>
  <p class="lede rv">Every dot is one of the 1,182 procurement shipments that missed its date, placed by how many days late it landed.</p>
  <div class="stats rv"><div><b data-c="21">21</b><span>average days late, when late</span></div><div><b data-c="19">19%</b><span>of late shipments were over a month late</span></div><div><b data-c="88">88</b><span>days late at the 90th percentile for ocean</span></div></div>
  <canvas id="lc" aria-label="Dot strip chart of days late by shipment mode"></canvas>
@@ -121,10 +152,10 @@ a{color:var(--em)}
 <section class="sec dark"><div class="wrap cols">
  <div class="rv" id="yrs">
   <div class="k">Finding 4 · Lead times go stale</div>
-  <h2 style="font-size:clamp(34px,4.4vw,56px)">Last year's lead times are <em>a trap.</em></h2>
-  <p class="lede" style="margin-bottom:24px">Same network, same kinds of products. The late rate swung from 1% to 24% in three years.</p>
+  <h2 style="font-size:clamp(34px,4.4vw,56px)">How stable is the <em>late rate?</em></h2>
+  <p class="lede" style="margin-bottom:24px">In the USAID data, The late rate swung from 1% to 24% in three years.</p>
   <div class="yr" id="yr"></div>
-  <div class="callout">Re-baseline vendor lead times every season, not every year.</div>
+  <div class="callout">Check recent lead times and shifts in shipment mix before adjusting a plan.</div>
  </div>
  <div class="rv" id="mdl">
   <div class="k">Finding 5 · What predicts late</div>
@@ -134,93 +165,8 @@ a{color:var(--em)}
   <div class="callout">Timing, shipping terms and lead time given mattered. Shipping mode barely did.</div>
  </div>
 </div>
-<div class="wrap"><div class="src" style="margin-top:40px">USAID SCMS · gradient-boosted classifier, trained on 75% of shipments and tested on 25% · importance = drop in AUC when each factor is shuffled</div></div>
+<div class="wrap"><div class="src" style="margin-top:40px">USAID SCMS · gradient-boosted classifier, trained on 75% of shipments and tested on 25% · importance = drop in AUC when each factor is shuffled. The random split tests historical classification. Future seasons would need a time-based holdout.</div></div>
 </section>
-
-<style>
-.wrong{background:var(--pk)}.wrong .k{color:#7a2a44}
-.wl{display:grid;gap:18px;margin-top:10px}
-.card{background:#fff;border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;box-shadow:0 20px 50px #4a0f2214}
-.q{font-size:clamp(22px,2.6vw,32px);font-weight:800;line-height:1.2;position:relative;color:#4a0f22;display:inline}
-.q s{text-decoration:none;background:linear-gradient(var(--neg),var(--neg)) no-repeat 0 55%/0% 4px;transition:background-size .9s cubic-bezier(.6,0,.2,1) .2s}
-.card.in .q s{background-size:100% 4px}
-.qa{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--neg);margin-bottom:10px}
-.fx{opacity:0;transform:translateX(24px);transition:all .8s .9s}.card.in .fx{opacity:1;transform:none}
-.fx b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--em);margin-bottom:8px}
-@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr);gap:16px}.fx{transform:translateY(16px)}}
-</style>
-<section class="sec wrong" id="wrong"><div class="wrap">
- <div class="k rv">Where the AI needed me</div>
- <h2 class="rv">Fast at the data. <em>Wrong about the job.</em></h2>
- <p class="lede rv" style="color:#6b3448">When I asked it to design an inventory analyst's Monday, the first drafts sounded smart and would have failed on day one.</p>
- <div class="wl">
-  <div class="card rv"><div><div class="qa">The AI said</div><span class="q"><s>“Air-freight 30% of the order to avoid the stockout.”</s></span></div><div class="fx"><b>What actually happens</b>In apparel, chase units are months out. The real play is seeing the risk early and managing the units you already have.</div></div>
-  <div class="card rv"><div><div class="qa">The AI said</div><span class="q"><s>“The agent sends this week's pushes to stores.”</s></span></div><div class="fx"><b>What actually happens</b>Allocation decisions run through an allocation system and an analyst. AI should pull the factors together, not make the call.</div></div>
-  <div class="card rv"><div><div class="qa">The AI said</div><span class="q"><s>“Shelves filled before the doors open.”</s></span></div><div class="fx"><b>What actually happens</b>DC reserve goes to stores as replenishment, and store teams put it out. A small detail, and a big credibility gap with the business.</div></div>
- </div>
-</div></section>
-
-<style>
-.tool{overflow:hidden}
-.persp{perspective:1600px;margin-top:20px}
-.persp img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:0 40px 100px #0b131026;transform-origin:50% 100%;transform:rotateX(28deg) scale(.9);will-change:transform}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-.split div{border-radius:18px;padding:26px}
-.split .a{background:var(--emt)}.split .m{background:#fff;border:1px solid var(--line)}
-.split b{font-size:13px;letter-spacing:.08em;text-transform:uppercase}.split .a b{color:var(--em)}
-.split p{font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.35;margin:10px 0 0}
-@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="sec tool" id="tool"><div class="wrap">
- <div class="k rv">Putting it to work</div>
- <h2 class="rv">AI does the pulling. <i>I make the calls.</i></h2>
- <p class="lede rv">My Monday goes to pulling sales, inventory and WIP for every program across several classes before I can answer the business. This concept has an agent draft that read, program by program. Shown here with made-up sample data.</p>
- <div class="persp"><img id="shot" src="tool.jpg" alt="Concept tool with a written weekly read, KPIs and a chart of programs by sales versus plan and weeks of supply"></div>
- <div class="split"><div class="a rv"><b>The agent</b><p>Pulls sales vs plan, sell-through, downstream %, weeks of supply, WIP and climate-zone spread for every program, and drafts the read.</p></div><div class="m rv"><b>The analyst</b><p>Owns the allocation review, markdown calls, and the planning and vendor conversations.</p></div></div>
- <div class="src">A concept with sample data, not connected to any company's systems.</div>
-</div></section>
-
-<style>
-.out{padding:clamp(70px,10vw,120px) 0;background:#fff;border-top:1px solid var(--line)}
-.out h2{font-size:clamp(34px,5vw,64px);max-width:900px;margin-top:14px}.out h2 i{font-style:normal;color:var(--em)}
-.bu{background:var(--dark);color:#eef4f1;border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:36px}
-.bu .w{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7fd8b2;font-weight:700}
-.bu h3{font-size:clamp(24px,3vw,38px);margin-top:12px;line-height:1.15;max-width:900px}
-.bu p{color:#b9c8c1;font-size:clamp(16px,1.6vw,19px);max-width:880px;margin:14px 0 0}
-.ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.ops span{border:1px solid #2c3b35;border-radius:99px;padding:6px 14px;font-size:14px;color:#d8e3de}.ops b{color:#fff}
-.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
-.pc{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--bg)}
-.pc .h{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.pc .h b{font-size:21px}
-.pl{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}.pl.g{background:var(--emt);color:#063d2a}.pl.r{background:var(--pk);color:#4a0f22}.pl.y{background:#fff1cc;color:#5a4300}
-.pc .st{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0;font-size:13px;color:var(--mute);line-height:1.3}.pc .st b{display:block;font-size:22px;color:var(--ink)}
-.pc p{margin:0;font-size:16px;line-height:1.5}
-.qbox{margin-top:18px;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px);background:var(--bg)}
-.qbox h3{font-size:22px}.qbox .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.qbox button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer;color:var(--ink)}
-.qbox button[aria-pressed=true]{background:var(--em);color:#fff;border-color:var(--em)}
-#qans{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-height:180px;font-size:16px;line-height:1.55}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:99px;font-size:17px;transition:transform .2s}.cta:hover{transform:translateY(-2px)}
-@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="out" id="sample"><div class="wrap">
- <div class="k rv">What it actually produces</div>
- <h2 class="rv">Here's a sample Monday, <i>drafted from the data.</i></h2>
- <div class="rv" style="display:inline-block;margin-top:18px;background:#fff1cc;color:#5a4300;font-weight:700;font-size:15px;padding:8px 14px;border-radius:10px">Every program, number and date below is made-up sample data, not work data.</div>
- <p class="lede rv" style="font-size:clamp(18px,1.8vw,21px);color:var(--mute);max-width:720px;margin:18px 0 0">17 programs across sweaters, wovens and jackets, sample data. First the read for the business, then one read per program, then the questions the business asks next.</p>
- <div class="bu rv"><div class="w">The business read · week ending Sat, Dec 5</div>
-  <h3>Wovens are running +5% to plan. Jackets are −3%, and 4 programs that are selling have inventory stuck upstream.</h3>
-  <p>Sales were $2.55M last week, +1% to plan and +4% to LY. Wovens ran +5% to plan, led by Plaid Shacket and Satin Blouse; Jackets ran −3%, with Wool-Blend Coat and Puffer Jacket the biggest drags. Most WIP timing looks fine; Bangladesh wovens and China and Vietnam receipts around Lunar New Year are the ones to watch.</p>
-  <div class="ops"><span><b>2</b> selling ahead, thin</span><span><b>2</b> reserve stuck in DC</span><span><b>2</b> in the wrong climate zones</span><span><b>3</b> heavy, review for markdown</span><span><b>1</b> slow but lean</span></div></div>
- <div class="pg">
-  <div class="pc rv"><div class="h"><b>Holiday Cardigan</b><span class="pl g">Selling ahead, thin</span></div><div class="st"><span><b>+13%</b>vs plan</span><span><b>61%</b>sell-through vs 42% plan</span><span><b>1.6 wks</b>supply, Cold stores</span></div><p>Only 60% of units are in stores. Getting DC reserve into Cold and Cool stores is the first thing to check in the allocation review. February WIP could land about 10 days late around Lunar New Year.</p></div>
-  <div class="pc rv"><div class="h"><b>Cropped Cardigan</b><span class="pl y">Reserve in DC</span></div><div class="st"><span><b>+4%</b>vs plan</span><span><b>52%</b>of units in DC</span><span><b>3.0 vs 6.2</b>store vs network weeks</span></div><p>Moving reserve downstream is the opportunity before January WIP adds 9,822 units, which could land about 7 days late with the Bangladesh wage protests.</p></div>
-  <div class="pc rv"><div class="h"><b>Sweater Vest</b><span class="pl y">Zone imbalance</span></div><div class="st"><span><b>46%</b>of inventory in Warm/Hot</span><span><b>23%</b>of sales there</span><span><b>3.0 vs 14.4</b>Cold vs Hot weeks</span></div><p>Steering new allocations toward Cold and Cool stores would fix the spread without new receipts.</p></div>
-  <div class="pc rv"><div class="h"><b>Wool-Blend Coat</b><span class="pl r">Heavy, slowing</span></div><div class="st"><span><b>−14%</b>vs plan</span><span><b>12.1 wks</b>supply</span><span><b>14,609</b>units arriving Jan–Feb</span></div><p>A candidate for markdown review, and for holding January WIP in DC reserve rather than pushing it out.</p></div>
- </div>
- <div class="qbox rv"><h3>Then the business asks questions</h3><div class="chips" id="qchips"></div><div id="qans" aria-live="polite"></div></div>
- <a class="cta rv" href="monday/">Open the full interactive demo →</a>
- <div class="src">Sample data for a concept, not connected to any company's systems. WIP timing flags use real late-2026 news.</div>
-</div></section>
 
 <style>
 .end{background:var(--dark);color:#eef4f1;text-align:center}
@@ -232,14 +178,14 @@ a{color:var(--em)}
 @media(max-width:860px){.hg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.hg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec end" id="how"><div class="wrap">
- <h2 class="rv">AI makes analysts faster. <i>Judgment makes it right.</i></h2>
+ <h2 class="rv"><i>What I built and checked.</i></h2>
  <div class="hg">
-  <div class="rv"><b>Data</b><span>Two public Kaggle datasets: DataCo Smart Supply Chain (180,519 orders) and USAID SCMS (10,324 shipments).</span></div>
+  <div class="rv"><b>Data</b><span>Two public Kaggle datasets: DataCo Smart Supply Chain (180,519 records) and USAID SCMS (10,324 shipments).</span></div>
   <div class="rv"><b>Analysis</b><span>Python and pandas: days late against schedule, by market, category, mode, year and shipping terms.</span></div>
   <div class="rv"><b>Model</b><span>scikit-learn gradient boosting, tested on a held-out 25% (AUC 0.89), with permutation importance.</span></div>
   <div class="rv"><b>Working with AI</b><span>I directed an AI agent through the analysis, model and prototype, then checked and corrected it against how inventory actually runs.</span></div>
  </div>
- <div class="foot">Aaron Caldo · Inventory Analyst, Women's Apparel · A personal project using public data, built with an AI agent. Views are my own.</div>
+ <div class="foot">Aaron Caldo · Inventory Analyst, Women's Apparel · All data is public or made up for the demo. Nothing from my employer. Views are my own. <a href="monday/">Explore the Monday read ↗</a></div>
 </div></section>
 
 <script>
@@ -258,7 +204,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  function init(){g=fit(cv);const n=Math.round(Math.min(900,g.w*g.h/1400));P=Array.from({length:n},(_,i)=>({x:Math.random()*g.w,y:Math.random()*g.h,v:.15+Math.random()*.5,r:1+Math.random()*2.2,l:Math.random()<.55}))}
  init();addEventListener('resize',init);
  function f(){g.x.clearRect(0,0,g.w,g.h);for(const p of P){if(!RM){p.x+=p.v;if(p.x>g.w+4)p.x=-4}g.x.globalAlpha=p.l?.85:.35;g.x.fillStyle=p.l?'#ff6f98':'#4f6d61';g.x.beginPath();g.x.arc(p.x,p.y,p.r,0,7);g.x.fill()}g.x.globalAlpha=1;if(!RM)requestAnimationFrame(f)}f();
- const el=document.getElementById('cnt');if(!RM){const t0=performance.now();(function c(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);el.textContent=Math.round(190843*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(c)})(t0)}}
+}
 
 /* story dots */
 {const cv=document.getElementById('sc'),big=document.getElementById('big'),bigl=document.getElementById('bigl');
@@ -280,7 +226,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   else if(s===3||s===4){const r=columns('s',4,(a,b)=>late(b)-late(a)||a.rnd-b.rnd);r.groups.forEach((a,i)=>{labels.push({x:a.x,y:a.top-14,t:Math.round(MDP[i])+'%',big:1,c:i===0||s===3?C.neg:C.mute},{x:a.x,y:r.bot+22,t:MD[i],c:C.ink});if(s===4&&g.w>=500)labels.push({x:a.x,y:r.bot+42,t:MDS[i],c:C.mute,sm:1})});D.forEach(d=>{d.tc=hex(d.l?C.neg:C.dot);d.ta=s===4&&d.s!==0&&d.s!==3?.28:1})}
   else{const arr=D.slice().sort((a,b)=>(b.l1-a.l1)||((b.l&&!b.l1)-(a.l&&!a.l1))||a.rnd-b.rnd);cell=gridBox(arr,...P);D.forEach(d=>{d.tc=hex(d.l1?C.neg:d.l?C.em:C.dot);d.ta=1})}
   if(RM)D.forEach(d=>{d.x=d.tx;d.y=d.ty;d.c=d.tc;d.a=d.ta})}
- const BIG=[[null,'a random 6,000 orders',C.ink],[55,'of orders late',C.neg],[55,'late in every market',C.neg],[95,'of First Class late',C.neg],[95,'of First Class late',C.neg],[24,'late with one more day',C.em]];
+ const BIG=[[null,'a random 6,000 records',C.ink],[55,'of records flagged late',C.neg],[55,'approx. late by market',C.neg],[95,'of First Class late',C.neg],[95,'of First Class late',C.neg],[24,'over one day beyond schedule',C.em]];
  let shown=0;function setBig(s){const [v,l,c]=BIG[s];bigl.textContent=l;big.style.color=c;if(v===null){big.firstChild.textContent='6,000';return}
   const from=shown,t0=performance.now();shown=v;if(RM){big.firstChild.textContent=v+'%';return}(function a(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);big.firstChild.textContent=Math.round(from+(v-from)*e)+'%';if(k<1)requestAnimationFrame(a)})(t0)}
  function go(s){if(s===step)return;step=s;layout(s);setBig(s)}
@@ -317,16 +263,4 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-h]').forEach(i=>i.style.height=i.dataset.h+'%');e.target.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');o.unobserve(e.target)}}),{threshold:.3});
  o.observe(document.getElementById('yrs'));o.observe(document.getElementById('mdl'))}
 
-/* sample Q&A */
-{const ANS={"Why are jackets behind plan?": "Jackets ran -3% to plan last week. Two programs drive most of it:\n- Wool-Blend Coat, -14% to plan with 12.1 weeks of supply and 25% sold through against 44% planned. 14,609 more units arrive Jan\u2013Feb, so it's the first markdown review, and January WIP should sit in DC reserve.\n- Puffer Jacket, -5%. This is a spread problem, not a demand problem: 41% of store inventory sits in Warm and Hot stores that drive 21% of sales. Cold stores are at 3.1 weeks of supply against 11.8 in Hot.\nRain Shell is -12% but lean at 3.4 weeks, so price or presentation is the question, not inventory. Faux Leather Moto (+8%) is offsetting part of the miss.", "Which programs have the most reserve stuck in DCs?": "Two programs are selling but most of their units are upstream:\n- Cropped Cardigan: 52% of units in DC reserve. Stores carry 3.0 weeks of supply against 6.2 for the network. +4% to plan.\n- Flannel Shirt: 45% in DC reserve, 3.3 weeks in stores against 6.1 overall. +3% to plan.\nBoth get January WIP from Bangladesh (9,822 and 12,959 units) that could land about 7 days late, which is more reason to move what's already in the DC now.\nHoliday Cardigan and Plaid Shacket also have about 40% upstream while selling well ahead of plan; Cold and Cool stores come first there.", "Draft my Monday read for the BU": "Week ending Sat, Dec 5\nSales were $2.55M, +1% to plan and +4% to LY.\n- Wovens +5% to plan, led by Plaid Shacket and Satin Blouse.\n- Jackets -3%, with Wool-Blend Coat and Puffer Jacket the biggest drags.\nOpportunities:\n- Selling ahead, thin: Holiday Cardigan and Plaid Shacket. Cold and Cool stores are under 2 weeks of supply.\n- Reserve in DC: Cropped Cardigan and Flannel Shirt.\n- Spread: Sweater Vest and Puffer Jacket are heavy in Warm and Hot stores.\n- Markdown review: Fair Isle Pullover, Utility Overshirt and Wool-Blend Coat.\nWIP: January Bangladesh wovens and February China and Vietnam receipts around Lunar New Year could land 7 to 10 days late.", "Where is spread worst, and what would fix it?": "Two programs stand out:\n- Sweater Vest: 46% of store inventory sits in Warm and Hot zones, which drive 23% of sales. Cold stores have 3.0 weeks of supply against 14.4 in Hot.\n- Puffer Jacket: 41% of inventory in Warm and Hot against 21% of sales. Cold at 3.1 weeks, Hot at 11.8.\nNeither needs new receipts. Steering the next allocations toward Cold and Cool stores, and keeping reserve out of Warm and Hot, would close most of the gap within a few weeks."};const ch=document.getElementById('qchips'),out=document.getElementById('qans');let tm;
- ch.innerHTML=Object.keys(ANS).map(q=>`<button type="button" aria-pressed="false">${q}</button>`).join('');
- function show(b){const s=ANS[b.textContent];ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));clearInterval(tm);if(RM){out.textContent=s;return}let i=0;out.textContent='';tm=setInterval(()=>{i+=5;out.textContent=s.slice(0,i);if(i>=s.length)clearInterval(tm)},16)}
- ch.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b)));
- new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){show(ch.querySelector('button'));o.disconnect()}},{threshold:.4}).observe(out)}
-
-/* tilt */
-{const img=document.getElementById('shot');function t(){const r=img.getBoundingClientRect(),vh=innerHeight;const k=Math.max(0,Math.min(1,(vh-r.top)/(vh*.8)));img.style.transform=RM?'none':`rotateX(${28*(1-k)}deg) scale(${.9+.1*k})`}
- addEventListener('scroll',t,{passive:true});addEventListener('resize',t);t()}
-</script>
-</body>
-</html>
+</script></body></html>
